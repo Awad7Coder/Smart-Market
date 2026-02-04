@@ -1,0 +1,52 @@
+diff between DataSource + Repository : https://gemini.google.com/share/b5c2f86b58ff
+EntityManager ==> https://gemini.google.com/share/2cf3c87c439c
+DataSource + EntityManager ==> https://gemini.google.com/share/f170c158e875
+Basic Find Option ==> https://gemini.google.com/app/4dcf6c04deecc2b2
+Advanced Find Option ==> https://gemini.google.com/share/8fe4d7c6bf25
+
+| create + save            | save only        |
+| ------------------------ | ---------------- |
+| Applies entity lifecycle | Skips some logic |
+| Safer                    | Less explicit    |
+| Better for relations     | Can be risky     |
+
+Why User creation worked with save()?
+Because:
+User entity is simple
+No relations being attached
+No partial objects
+
+For Vendor:
+Has relation (user)
+Has constraints
+Has slug logic
+So:
+✅ create() + save() is better
+
+
+async findBySlug(slug: string): Promise<Vendor | null> ==> https://gemini.google.com/share/df2f72b5121b
+
+What are @BeforeInsert() and @BeforeUpdate()? + .update() vs .save()
+==> https://gemini.google.com/share/4420c5d546b8
+
+the transaction ==> https://gemini.google.com/share/856126960121
+https://gemini.google.com/share/a57aeb74f859
+the main one : https://chatgpt.com/s/t_695c1e7a0c4081918e003d2a6d149055
+
+
+RESTRICT + CASCADE ==> https://gemini.google.com/share/dcd9f0900108
+
+Why NestJS handles this differently
+NestJS separates the HTTP layer from the WebSocket layer.
+
+Helmet/Rate-limit in main.ts protects your REST API.
+
+Gateway Decorators protect your WebSockets.
+
+If you try to use app.use(csrf()) on a WebSocket connection, it will likely break because WebSockets use a long-lived connection, not repetitive HTTP requests where a token can be easily refreshed.
+
+important note before go to gate of WebSockets : https://gemini.google.com/share/3453ceb84cf6
+
+
+WebSocket ==> https://chatgpt.com/s/t_695ea406961081919031a162ad88fc32 
+https://chatgpt.com/s/t_695ea929d414819180e72edf1577aba2
